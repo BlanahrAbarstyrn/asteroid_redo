@@ -18,6 +18,9 @@ def main():
     pygame.init
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    clock_object = pygame.time.Clock()
+    dt = 0
+
     "=====Begin Game Loop====="
     run = True
 
@@ -27,6 +30,9 @@ def main():
                 return
         pygame.Surface.fill(screen, (0, 0, 0))
         pygame.display.flip()
+        clock_object.tick(60)
+        dt = clock_object.tick() / 1000
+        #print(dt)
 
 
 
