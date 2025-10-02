@@ -19,15 +19,24 @@ def main():
     pygame.init
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-    "=====Begin Game Loop====="
+    x = SCREEN_WIDTH/2
+    y = SCREEN_HEIGHT/2
+
     clock_object = pygame.time.Clock()
     dt = 0
 
     run = True
 
-    x = SCREEN_WIDTH/2
-    y = SCREEN_HEIGHT/2
+    "=====Group Variables====="
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     player = Player(x, y)
+
+
+    "=====Begin Game Loop====="
 
     while run == True:
         for event in pygame.event.get():
@@ -37,13 +46,19 @@ def main():
         pygame.Surface.fill(screen, (0, 0, 0))
 
         dt = clock_object.tick(60) / 1000
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        #player.update(dt)
+
+        for drawable_object in drawable:
+            drawable_object.draw(screen)
+        #player.drawd(screen)
+
         pygame.display.flip()
         clock_object.tick(60)
 
 
 
+"=====Run Game====="
 
 if __name__ == "__main__":
     main()
