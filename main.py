@@ -5,6 +5,7 @@
 # throughout this file
 import pygame
 from constants import *
+from player import *
 
 
 
@@ -18,17 +19,22 @@ def main():
     pygame.init
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    "=====Begin Game Loop====="
     clock_object = pygame.time.Clock()
     dt = 0
 
-    "=====Begin Game Loop====="
     run = True
+
+    x = SCREEN_WIDTH/2
+    y = SCREEN_HEIGHT/2
+    player = Player(x, y)
 
     while run == True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         pygame.Surface.fill(screen, (0, 0, 0))
+        player.draw(screen)
         pygame.display.flip()
         clock_object.tick(60)
         dt = clock_object.tick() / 1000
