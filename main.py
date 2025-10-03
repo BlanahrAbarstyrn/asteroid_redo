@@ -17,7 +17,7 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    "=====Initialize Pyame====="
+    "=====Initialize Pygame====="
     pygame.init
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -46,6 +46,7 @@ def main():
     "=====Begin Game Loop====="
 
     while run == True:
+    
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
@@ -53,15 +54,28 @@ def main():
         pygame.Surface.fill(screen, (0, 0, 0))
 
         dt = clock_object.tick(60) / 1000
+
         updatable.update(dt)
         #player.update(dt)
 
         for drawable_object in drawable:
             drawable_object.draw(screen)
-        #player.drawd(screen)
+        #player.draw(screen)
+
+        for asteroid in asteroids:
+            if player.collision(asteroid):
+                print("Game Over!")
+                run = False
 
         pygame.display.flip()
         clock_object.tick(60)
+
+
+
+
+
+
+
 
 
 
