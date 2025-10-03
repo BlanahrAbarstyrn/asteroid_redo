@@ -6,6 +6,8 @@
 import pygame
 from constants import *
 from player import *
+from asteroid import *
+from asteroidfield import *
 
 
 
@@ -30,10 +32,15 @@ def main():
     "=====Group Variables====="
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-
     Player.containers = (updatable, drawable)
 
+    asteroids = pygame.sprite.Group()
+    Asteroid.containers = (asteroids, updatable, drawable)
+
+    AsteroidField.containers = (updatable)
+
     player = Player(x, y)
+    asteroid_field = AsteroidField()
 
 
     "=====Begin Game Loop====="
