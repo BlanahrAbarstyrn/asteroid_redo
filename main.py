@@ -66,6 +66,10 @@ def main():
             if player.collision(asteroid):
                 print("Game Over!")
                 run = False
+            for shot in shots:
+                if asteroid.collision(shot):
+                    asteroid.kill()
+                    shot.kill()
 
         pygame.display.flip()
         clock_object.tick(60)
