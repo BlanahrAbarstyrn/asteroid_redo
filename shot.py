@@ -13,7 +13,7 @@ class Shot(CircleShape):
 
     def draw(self, screen):
         # sub-classes must override
-        pygame.draw.circle(screen, (255, 255, 255), self.position, self.radius, width=5)
+        pygame.draw.circle(screen, (255, 255, 255), self.position, self.radius, width=2)
 
 
     def update(self, dt):
